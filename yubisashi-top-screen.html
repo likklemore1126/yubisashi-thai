@@ -190,6 +190,30 @@
     line-height:1.5;
   }
   .license-gate-msg.ok{ color:var(--teal-deep); }
+  /* 24時間お試し（2026-12-12 追加） */
+  .license-gate{ overflow-y:auto; align-items:safe center; }
+  .license-gate-card{ padding:12px 0; }
+  .lg-box{ display:none; }
+  .lg-box.show{ display:block; }
+  .lg-lead{ font-size:14.5px; font-weight:700; color:var(--ink); line-height:1.6; margin-bottom:10px; }
+  .lg-nw{ display:inline-block; }
+  .lg-note{ font-size:12px; color:var(--ink); opacity:0.65; line-height:1.6; margin:10px 0 0; }
+  .lg-steps{ text-align:left; font-size:13px; color:var(--ink); line-height:1.7; margin:4px 0 12px 1.3em; padding:0; }
+  .license-gate-btn.secondary{ background:#fff; border:1.5px solid var(--ink); margin-top:10px; }
+  .lg-divider{ display:flex; align-items:center; gap:10px; margin:22px 0 12px; font-size:12px; color:var(--ink); opacity:0.6; }
+  .lg-divider::before, .lg-divider::after{ content:''; flex:1; height:1px; background:var(--line); }
+  .trial-strip{
+    display:none; align-items:center; justify-content:space-between; gap:10px;
+    margin:10px 16px 0; padding:9px 12px; border-radius:12px;
+    background:#FFF3DC; border:1.5px solid #E8A33D; color:var(--ink);
+    font-size:13px; line-height:1.4;
+  }
+  .trial-strip.show{ display:flex; }
+  .trial-strip b{ font-weight:700; }
+  .trial-strip-btn{
+    flex:none; padding:7px 12px; border:none; border-radius:9px; background:var(--ink); color:#fff;
+    font-size:12.5px; font-weight:700; font-family:'Noto Sans JP', sans-serif; cursor:pointer; text-decoration:none;
+  }
 
   .gender-toggle{ position:absolute; top:calc(18px + env(safe-area-inset-top)); right:16px; display:flex; gap:4px; z-index:2; }
   .gender-toggle-single{
@@ -1135,6 +1159,31 @@
 <div class="license-gate" id="licenseGate">
   <div class="license-gate-card">
     <div class="license-gate-logo">指さしタイ</div>
+    <div class="lg-box" id="lgTrialBox">
+      <p class="lg-lead"><span class="lg-nw">まずは24時間、</span><span class="lg-nw">すべての機能を</span><span class="lg-nw">無料でお試しいただけます。</span></p>
+      <button type="button" class="license-gate-btn" id="lgTrialStartBtn">24時間限定無料お試しを始める</button>
+      <p class="lg-note">お支払い情報は不要です。お試しが終わっても、自動で料金がかかることはありません。</p>
+      <a class="license-gate-btn secondary lg-buy" href="https://yubisashi.takatobi.jp/lp.html?utm_source=app&amp;utm_medium=gate#price" style="display:block;text-decoration:none;box-sizing:border-box;">購入ページへ</a>
+    </div>
+    <div class="lg-box" id="lgExpiredBox">
+      <p class="lg-lead"><span class="lg-nw">24時間のお試し期間が</span><span class="lg-nw">終了いたしました。</span><br>ご利用ありがとうございました。<br><span class="lg-nw">引き続きご利用いただく場合は、</span><span class="lg-nw">購入ページより</span><span class="lg-nw">お手続きいただけます。</span></p>
+      <a class="license-gate-btn lg-buy" href="https://yubisashi.takatobi.jp/lp.html?utm_source=app&amp;utm_medium=expired#price" style="display:block;text-decoration:none;box-sizing:border-box;">購入ページへ</a>
+    </div>
+    <div class="lg-box" id="lgIabBox">
+      <p class="lg-lead">お試しは <span class="lg-browser">Safari</span> で開くとご利用いただけます。</p>
+      <p class="license-gate-desc" style="margin-bottom:8px;">いま<span class="lg-app">アプリ</span>の中でこのページを開いています。</p>
+      <ol class="lg-steps">
+        <li>右上の「<span class="lg-menu">…</span>」メニューを開く</li>
+        <li>「<span class="lg-item">外部ブラウザで開く</span>」を選ぶ</li>
+      </ol>
+      <button type="button" class="license-gate-btn secondary" id="lgCopyBtn" style="margin-top:0;">このページのURLをコピー</button>
+    </div>
+    <div class="lg-box" id="lgHomeBox">
+      <p class="lg-lead">ホーム画面のアプリでは、ご購入後の利用コードの入力ができます。</p>
+      <p class="lg-note" style="margin-top:0;">お試しは Safari・Chrome でこのページを開くとご利用いただけます。</p>
+      <a class="license-gate-btn secondary lg-buy" href="https://yubisashi.takatobi.jp/lp.html?utm_source=app&amp;utm_medium=home#price" style="display:block;text-decoration:none;box-sizing:border-box;">購入ページへ</a>
+    </div>
+    <div class="lg-divider" id="lgDivider">購入済みの方</div>
     <p class="license-gate-desc">ご購入時にお送りしたメールに記載の利用コードを入力してください。</p>
     <input type="text" id="licenseCodeInput" class="license-gate-input" placeholder="XXXX-XXXX-XXXX" maxlength="14" autocomplete="off" autocapitalize="characters" inputmode="text">
     <button type="button" id="licenseVerifyBtn" class="license-gate-btn" onclick="submitLicenseCode()">認証する</button>
@@ -1152,14 +1201,172 @@
   // 残ってしまうことがあるため(boot-splashで実際に確認済みのWebKitの既知のクセ)、
   // フェードが終わったタイミングでDOMから完全に取り除き、
   // 「相手に見せる」などの他の全画面表示の上に古い描画が透けて見える可能性そのものをなくす。
-  try{
-    if(localStorage.getItem(STORAGE_KEY) === 'true'){
-      if(gate){
-        gate.classList.add('hide');
-        setTimeout(function(){ if(gate && gate.parentNode) gate.remove(); }, 300);
+  function hideGate(){
+    if(!gate) return;
+    gate.classList.add('hide');
+    setTimeout(function(){ if(gate && gate.parentNode) gate.remove(); }, 300);
+  }
+  var verified = false;
+  try{ verified = (localStorage.getItem(STORAGE_KEY) === 'true'); }catch(e){}
+  if(verified){ hideGate(); }
+
+  // ---------- 24時間お試し（2026-12-12 追加） ----------
+  // お試しは Safari・Chrome などの普通のブラウザだけ。アプリの中のブラウザ（Threads・Instagram など）と
+  // ホーム画面に追加したアプリでは、お試しボタンを出さない。
+  var TRIAL_KEY = 'yubisashi_trial_start';
+  var TRIAL_MS = 24 * 60 * 60 * 1000;
+  var memTrialStart = null; // 端末に記録できない時（古いブラウザなど）は、開いている間だけ使う
+  var ua = navigator.userAgent || '';
+  var iabName = /Instagram/i.test(ua) ? 'Instagram' : (/Barcelona/i.test(ua) ? 'Threads' : (/FBAN|FBAV|FB_IAB/i.test(ua) ? 'Facebook' : (/\bLine\//i.test(ua) ? 'LINE' : (/Twitter/i.test(ua) ? 'X' : ''))));
+  var isStandalone = false;
+  try{ isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }catch(e){}
+  function ga(name, params){ try{ if(typeof gtag === 'function') gtag('event', name, params || {}); }catch(e){} }
+  function getTrialStart(){
+    var v = null;
+    try{ v = localStorage.getItem(TRIAL_KEY); }catch(e){}
+    if(v){ var n = parseInt(v, 10); if(!isNaN(n)) return n; }
+    return memTrialStart;
+  }
+  function trialRemaining(){
+    var st = getTrialStart();
+    if(st === null) return null;
+    return st + TRIAL_MS - Date.now();
+  }
+  function showBox(id){
+    ['lgTrialBox','lgExpiredBox','lgIabBox','lgHomeBox'].forEach(function(b){
+      var el = document.getElementById(b); if(el) el.classList.toggle('show', b === id);
+    });
+  }
+  function showGateAgain(){
+    if(!gate) return;
+    if(!gate.parentNode) document.body.appendChild(gate);
+    gate.classList.remove('hide');
+  }
+  var strip = null, stripTimer = null, expireWaitTimer = null;
+  function fmtRemaining(ms){
+    // 分単位で切り上げる：始めた直後は「残り 24時間」、以降は「残り 23時間59分」…「残り 1分」
+    var m = Math.max(1, Math.ceil(ms / (60 * 1000)));
+    var h = Math.floor(m / 60), mm = m % 60;
+    if(h > 0) return '残り ' + h + '時間' + (mm ? mm + '分' : '');
+    return '残り ' + mm + '分';
+  }
+  function updateStrip(){
+    if(!strip) strip = document.getElementById('trialStrip');
+    var rem = trialRemaining();
+    if(rem === null) return;
+    if(rem <= 0){
+      // 「相手に見せる」を表示中なら、相手に見せている最中に画面が切り替わらないよう、閉じるまで待つ
+      if(document.querySelector('.landscape-display.show')){
+        if(!expireWaitTimer) expireWaitTimer = setInterval(function(){
+          if(!document.querySelector('.landscape-display.show')){
+            clearInterval(expireWaitTimer); expireWaitTimer = null;
+            updateStrip();
+          }
+        }, 1000);
+        return;
+      }
+      if(strip) strip.classList.remove('show');
+      if(stripTimer){ clearInterval(stripTimer); stripTimer = null; }
+      showExpired();
+      return;
+    }
+    if(strip){
+      var t = document.getElementById('trialStripTime');
+      if(t) t.textContent = fmtRemaining(rem);
+      strip.classList.add('show');
+    }
+  }
+  function startStrip(){
+    if(document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', startStrip);
+      return;
+    }
+    updateStrip();
+    if(!stripTimer) stripTimer = setInterval(updateStrip, 30 * 1000);
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) updateStrip(); });
+  }
+  function showExpired(){
+    showGateAgain(); // 先にページへ戻してから中身を切り替える（取り除いたままだと要素を見つけられないため）
+    showBox('lgExpiredBox');
+    var seen = false;
+    try{ seen = localStorage.getItem('yubisashi_trial_expired_seen') === '1'; localStorage.setItem('yubisashi_trial_expired_seen', '1'); }catch(e){}
+    if(!seen) ga('trial_expired_view');
+  }
+  window.__yubiTrialVerified = function(){
+    if(stripTimer){ clearInterval(stripTimer); stripTimer = null; }
+    var s = document.getElementById('trialStrip');
+    if(s && s.parentNode) s.parentNode.removeChild(s);
+  };
+
+  if(!verified){
+    if(iabName){
+      var browser = /Android/i.test(ua) ? 'Chrome' : 'Safari';
+      document.querySelectorAll('#lgIabBox .lg-app').forEach(function(el){ el.textContent = iabName; });
+      document.querySelectorAll('#lgIabBox .lg-browser').forEach(function(el){ el.textContent = browser; });
+      if(/Android/i.test(ua)){
+        var menu = null, item = null;
+        if(iabName === 'Instagram'){ menu = '︙'; item = 'Chromeで開く'; }
+        else if(iabName === 'Threads'){ menu = '…'; item = '外部ブラウザーで開く'; }
+        if(menu) document.querySelectorAll('#lgIabBox .lg-menu').forEach(function(el){ el.textContent = menu; });
+        if(item) document.querySelectorAll('#lgIabBox .lg-item').forEach(function(el){ el.textContent = item; });
+      }
+      showBox('lgIabBox');
+      var cbtn = document.getElementById('lgCopyBtn');
+      if(cbtn){
+        var url = 'https://yubisashi.takatobi.jp/';
+        var label = cbtn.textContent;
+        var copied = function(){
+          cbtn.textContent = 'コピーしました。' + browser + 'に貼り付けて開いてください';
+          setTimeout(function(){ cbtn.textContent = label; }, 4000);
+        };
+        var fallback = function(){
+          try{
+            var ta = document.createElement('textarea');
+            ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+            document.body.removeChild(ta); copied();
+          }catch(e){}
+        };
+        cbtn.addEventListener('click', function(){
+          if(navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(url).then(copied).catch(fallback);
+          } else { fallback(); }
+        });
+      }
+    } else if(isStandalone){
+      showBox('lgHomeBox');
+    } else {
+      var rem0 = trialRemaining();
+      if(rem0 === null){
+        showBox('lgTrialBox');
+      } else if(rem0 > 0){
+        hideGate();
+        try{ if(typeof gtag === 'function') gtag('set', 'user_properties', { trial_state: 'trial' }); }catch(e){}
+        startStrip();
+      } else {
+        showBox('lgExpiredBox');
+        var seen0 = false;
+        try{ seen0 = localStorage.getItem('yubisashi_trial_expired_seen') === '1'; localStorage.setItem('yubisashi_trial_expired_seen', '1'); }catch(e){}
+        if(!seen0) ga('trial_expired_view');
       }
     }
-  }catch(e){}
+    var tbtn = document.getElementById('lgTrialStartBtn');
+    if(tbtn){
+      tbtn.addEventListener('click', function(){
+        var now = Date.now();
+        var saved = false;
+        try{ localStorage.setItem(TRIAL_KEY, String(now)); saved = (localStorage.getItem(TRIAL_KEY) === String(now)); }catch(e){}
+        if(!saved) memTrialStart = now;
+        ga('trial_start', { stored: saved ? 'device' : 'memory' });
+        try{ if(typeof gtag === 'function') gtag('set', 'user_properties', { trial_state: 'trial' }); }catch(e){}
+        hideGate();
+        startStrip();
+      });
+    }
+    document.querySelectorAll('#licenseGate .lg-buy').forEach(function(a){
+      a.addEventListener('click', function(){ ga('gate_buy_click', { place: a.closest('.lg-box') ? a.closest('.lg-box').id : '' }); });
+    });
+  }
 
   var input = document.getElementById('licenseCodeInput');
   var btn = document.getElementById('licenseVerifyBtn');
@@ -1210,6 +1417,7 @@
       var data = await res.json();
       if(data.valid === true){
         try{ localStorage.setItem(STORAGE_KEY, 'true'); }catch(e){}
+        try{ if(window.__yubiTrialVerified) window.__yubiTrialVerified(); }catch(e){}
         msg.textContent = '認証できました!';
         msg.className = 'license-gate-msg ok';
         if(gate){
@@ -1255,6 +1463,10 @@
       <div id="appVersionDisplay" class="header-version">バージョン確認中…</div>
     </div>
   </header>
+  <div class="trial-strip" id="trialStrip" role="status">
+    <span>お試し中：<b id="trialStripTime">残り 24時間</b></span>
+    <a class="trial-strip-btn" id="trialStripBuy" href="https://yubisashi.takatobi.jp/lp.html?utm_source=app&amp;utm_medium=trial#price" onclick="try{gtag('event','trial_buy_click')}catch(e){}">購入する</a>
+  </div>
 
   <div class="body-actions-row">
     <div class="header-action-btn accent" onclick="openProcedures()">

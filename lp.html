@@ -31,7 +31,7 @@
 <meta property="og:title" content="指さしタイ ― 見せるだけで、伝わる。タイ旅行の会話帳アプリ">
 <meta property="og:description" content="タイ語が話せなくても大丈夫。スマホの画面を見せるだけで伝わる、旅行者専用のタイ語会話帳アプリ。買い切りで、旅行中はオフラインでも使えます。">
 <meta property="og:url" content="https://yubisashi.takatobi.jp/lp.html">
-<meta property="og:image" content="https://yubisashi.takatobi.jp/images/ogp-500.jpg">
+<meta property="og:image" content="https://yubisashi.takatobi.jp/images/ogp-trial.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
@@ -175,6 +175,9 @@
   }
   .btn.disabled{ background:var(--sand); color:#9a9284; border:1.5px dashed var(--line); cursor:default; }
   .hero-note{ font-size:13px; color:#8B8272; margin-top:10px; }
+  .btn.trial{ background:var(--teal); color:#fff; }
+  .hero-trial-note{ font-size:13px; color:#4a4237; margin-top:8px; }
+  .hero-buy-row{ margin-top:16px; }
 
   /* ---------- 課題提起 ---------- */
   .problem{ background:var(--ink); color:var(--paper); }
@@ -618,6 +621,10 @@
       <h1>タイ語が<br>話せなくても<br><span class="accent">見せるだけで<br>伝わる。</span></h1>
       <p class="hero-lead">行き先を伝えるのも、食事の注文も<br>ショッピングも、体調不良のときも。<br>アプリから伝えたいフレーズを選んで<br>スマホの画面を現地の方に見せるだけ。<br><span id="priceHero">買い切り 期間限定 ¥500（12/31まで）。</span><br>インストールしたその日から使えます。<span style="font-size:0.7em; vertical-align:super;">※1</span></p>
       <div class="hero-price-row">
+        <a class="btn trial" href="https://yubisashi.takatobi.jp/?utm_source=lp&amp;utm_medium=hero" onclick="if(typeof gtag==='function') gtag('event','lp_trial_click',{place:'hero'});">24時間無料で試す</a>
+      </div>
+      <div class="hero-trial-note">お支払い情報は不要です。お試しが終わっても、自動で料金がかかることはありません。</div>
+      <div class="hero-price-row hero-buy-row">
         <a class="btn js-buy-button" href="#price">購入ページはこちら</a>
       </div>
       <div class="hero-note">※1 アプリのインストールは不要。<br>ブラウザから開いて、ホーム画面に追加するだけです。<br>PWAという仕組みのWebアプリです。</div>

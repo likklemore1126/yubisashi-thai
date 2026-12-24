@@ -1,4 +1,4 @@
-const SW_VERSION = '2026-12-24a';
+const SW_VERSION = '2026-12-24b';
 const CACHE_NAME = `yubisashi-thai-${SW_VERSION}`;
 
 const PRECACHE_URLS = [
